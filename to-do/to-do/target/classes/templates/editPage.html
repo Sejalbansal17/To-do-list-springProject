@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit To-Do Item</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.6; }
+        .container { max-width: 500px; background: #f9f9f9; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h2 { color: #333; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"] { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        .btn-submit { background-color: #28a745; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; }
+        .btn-cancel { color: #666; text-decoration: none; margin-left: 10px; font-size: 0.9em; }
+        .btn-submit:hover { background-color: #218838; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Update Task</h2>
+
+    <form th:action="@{/updateTodo/{id}(id=${editPage.id})}" th:object="${editPage}" method="post">
+
+        <div class="form-group">
+            <label>Task ID:</label>
+            <span th:text="${editPage.id}">0</span>
+        </div>
+
+        <div class="form-group">
+            <label for="detail">Task Detail:</label>
+            <input type="text" id="detail" th:field="*{detail}" required />
+        </div>
+
+        <button type="submit" class="btn-submit">Save Changes</button>
+        <a href="/todo" class="btn-cancel">Cancel</a>
+    </form>
+</div>
+
+</body>
+</html>
